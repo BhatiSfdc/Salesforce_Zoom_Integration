@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Salesforce To Zoom Integration">
+        <div class="slds-p-around_medium">
+            <lightning-input label="Meeting Topic" value={topic} onchange={handleChange} data-field="topic"></lightning-input>
+            <lightning-input label="Start Time" type="datetime-local" value={startTime} onchange={handleChange} data-field="startTime"></lightning-input>
+            <lightning-input label="Duration (minutes)"  type="number" value={duration} onchange={handleChange} data-field={duration}></lightning-input>
+            <lightning-button label="Schedule Meeting" onclick={handleScheduleMeeting} variant="brand"></lightning-button>
+        </div>
+        <template if:true={meetingLink}>
+            <p>
+                <b>Congratulations your Meeting is Scheduled! Here is your meeting link =>
+                <a href={meetingLink} target="_blank"> Join Zoom Meeting</a></b>
+            </p>
+        </template>
+    </lightning-card>
+</template>
